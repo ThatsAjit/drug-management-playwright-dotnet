@@ -20,7 +20,7 @@ injection. Failed scenarios keep a Playwright trace, a screenshot and a triage n
 
 Matching frameworks for the drug-management domain: `drug-management-selenium-java` and `drug-management-restassured-java`.
 
-## Features and scenarios (18)
+## Features and scenarios (22)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -37,6 +37,10 @@ Matching frameworks for the drug-management domain: `drug-management-selenium-ja
 | dispense | A prescription drug is dispensed with a prescription number |
 | dispense | Dispensing more than the available stock is refused |
 | dispense | Dispensing without a patient name is refused |
+| restock (`@restock`) | Receiving stock takes a drug off the low-stock list and is logged |
+| restock | Receiving stock with a new expiry clears the expiring flag |
+| restock | Receiving zero quantity is refused |
+| restock | Reorder suggestions cover every low-stock drug |
 | alerts (`@alerts`) | Low stock and expiring drugs are listed with a badge count |
 | alerts | Dispensing a drug below its reorder level adds it to the low stock list |
 | ai-assisted (`@ai`) | A search field whose locator no longer matches is healed or served from cache and the filter still works |
@@ -86,5 +90,5 @@ Support/Hooks.cs                 browser lifecycle, heal log, screenshot + trace
 Support/ScenarioState.cs         per-scenario state and table helpers
 Pages/PharmacyPage.cs            inventory, add-drug form, dispense form, alerts, log
 Steps/                           PharmacySteps, AiSteps
-Features/                        inventory, dispense, alerts, ai-assisted
+Features/                        inventory, dispense, restock, alerts, ai-assisted
 ```

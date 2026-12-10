@@ -103,6 +103,44 @@ public class PharmacyPage : BasePage
         return names;
     }
 
+    // ---- restock and reorder suggestions ----
+    public async Task OpenRestockTabAsync() { await Page.ClickAsync("#tab-restock"); await Page.Locator("#restock-drug").WaitForAsync(); }
+
+    /// <summary>Keys: drug (option text prefix), quantity, expiry (yyyy-MM-dd), supplier.</summary>
+    public async Task FillRestockFormAsync(IReadOnlyDictionary<string, string> form)
+    {
+        if (form.TryGetValue("drug", out var drug))
+        {
+            foreach (var o in await Page.Locator("#restock-drug option").AllAsync())
+            {
+                if ((await o.InnerTextAsync()).StartsWith(drug))
+                {
+                    await Page.SelectOptionAsync("#restock-drug", new SelectOptionValue { Value = await o.GetAttributeAsync("value") });
+                    break;
+                }
+            }
+        }
+        if (form.TryGetValue("quantity", out var qty)) await Page.FillAsync("#restock-qty", qty);
+        if (form.TryGetValue("expiry", out var expiry)) await Page.FillAsync("#restock-expiry", expiry);
+        if (form.TryGetValue("supplier", out var supplier)) await Page.FillAsync("#restock-supplier", supplier);
+    }
+
+    public Task SubmitRestockAsync() => Page.ClickAsync("#restock-submit");
+    public async Task<string> RestockMessageAsync() => (await Page.Locator("#restock-message .alert").InnerTextAsync()).Trim();
+    public Task<int> RestockLogCountAsync() => Page.Locator("#restock-rows tr").CountAsync();
+    public async Task<string> FirstRestockRowAsync() => await Page.Locator("#restock-rows tr").CountAsync() == 0 ? "" : await Page.Locator("#restock-rows tr").First.InnerTextAsync();
+
+    /// <summary>Drug name to suggested order quantity, from the Alerts tab.</summary>
+    public async Task<Dictionary<string, string>> ReorderSuggestionsAsync()
+    {
+        var map = new Dictionary<string, string>();
+        foreach (var row in await Page.Locator("#reorder-rows tr:not(.empty)").AllAsync())
+        {
+            map[await row.GetAttributeAsync("data-name") ?? ""] = (await row.Locator(".suggested").InnerTextAsync()).Trim();
+        }
+        return map;
+    }
+
     // ---- self-healing demonstrations ----
     public async Task SearchWithLegacyLocatorAsync(string text)
     {
