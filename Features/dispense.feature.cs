@@ -113,17 +113,17 @@ namespace PharmacyTests.Features
 #line 7
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table7 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table12 = new global::Reqnroll.Table(new string[] {
                             "drug",
                             "Paracetamol"});
-                table7.AddRow(new string[] {
+                table12.AddRow(new string[] {
                             "quantity",
                             "10"});
-                table7.AddRow(new string[] {
+                table12.AddRow(new string[] {
                             "patient",
                             "Asha Verma"});
 #line 11
-    await testRunner.WhenAsync("I dispense:", ((string)(null)), table7, "When ");
+    await testRunner.WhenAsync("I dispense:", ((string)(null)), table12, "When ");
 #line hidden
 #line 15
     await testRunner.ThenAsync("the dispense message is \"Dispensed 10 x Paracetamol to Asha Verma. 230 left.\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
@@ -164,17 +164,17 @@ namespace PharmacyTests.Features
 #line 7
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table8 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table13 = new global::Reqnroll.Table(new string[] {
                             "drug",
                             "Amoxicillin"});
-                table8.AddRow(new string[] {
+                table13.AddRow(new string[] {
                             "quantity",
                             "2"});
-                table8.AddRow(new string[] {
+                table13.AddRow(new string[] {
                             "patient",
                             "Ravi Kumar"});
 #line 22
-    await testRunner.WhenAsync("I dispense:", ((string)(null)), table8, "When ");
+    await testRunner.WhenAsync("I dispense:", ((string)(null)), table13, "When ");
 #line hidden
 #line 26
     await testRunner.ThenAsync("the dispense message is \"Prescription number is required for Amoxicillin.\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
@@ -206,20 +206,20 @@ namespace PharmacyTests.Features
 #line 7
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table9 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table14 = new global::Reqnroll.Table(new string[] {
                             "drug",
                             "Amoxicillin"});
-                table9.AddRow(new string[] {
+                table14.AddRow(new string[] {
                             "quantity",
                             "2"});
-                table9.AddRow(new string[] {
+                table14.AddRow(new string[] {
                             "patient",
                             "Ravi Kumar"});
-                table9.AddRow(new string[] {
+                table14.AddRow(new string[] {
                             "prescription",
                             "RX-2026-001"});
 #line 30
-    await testRunner.WhenAsync("I dispense:", ((string)(null)), table9, "When ");
+    await testRunner.WhenAsync("I dispense:", ((string)(null)), table14, "When ");
 #line hidden
 #line 35
     await testRunner.ThenAsync("the dispense message contains \"2 x Amoxicillin\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
@@ -251,17 +251,17 @@ namespace PharmacyTests.Features
 #line 7
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table10 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table15 = new global::Reqnroll.Table(new string[] {
                             "drug",
                             "Ibuprofen"});
-                table10.AddRow(new string[] {
+                table15.AddRow(new string[] {
                             "quantity",
                             "9"});
-                table10.AddRow(new string[] {
+                table15.AddRow(new string[] {
                             "patient",
                             "Neha Rao"});
 #line 39
-    await testRunner.WhenAsync("I dispense:", ((string)(null)), table10, "When ");
+    await testRunner.WhenAsync("I dispense:", ((string)(null)), table15, "When ");
 #line hidden
 #line 43
     await testRunner.ThenAsync("the dispense message is \"Insufficient stock: only 8 Ibuprofen available.\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
@@ -293,14 +293,14 @@ namespace PharmacyTests.Features
 #line 7
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table11 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table16 = new global::Reqnroll.Table(new string[] {
                             "drug",
                             "Paracetamol"});
-                table11.AddRow(new string[] {
+                table16.AddRow(new string[] {
                             "quantity",
                             "1"});
 #line 47
-    await testRunner.WhenAsync("I dispense:", ((string)(null)), table11, "When ");
+    await testRunner.WhenAsync("I dispense:", ((string)(null)), table16, "When ");
 #line hidden
 #line 50
     await testRunner.ThenAsync("the dispense message is \"Patient name is required.\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");

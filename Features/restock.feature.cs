@@ -113,17 +113,17 @@ namespace PharmacyTests.Features
 #line 7
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table19 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table24 = new global::Reqnroll.Table(new string[] {
                             "drug",
                             "Ibuprofen"});
-                table19.AddRow(new string[] {
+                table24.AddRow(new string[] {
                             "quantity",
                             "50"});
-                table19.AddRow(new string[] {
+                table24.AddRow(new string[] {
                             "supplier",
                             "MedSupply"});
 #line 11
-    await testRunner.WhenAsync("I receive stock:", ((string)(null)), table19, "When ");
+    await testRunner.WhenAsync("I receive stock:", ((string)(null)), table24, "When ");
 #line hidden
 #line 15
     await testRunner.ThenAsync("the restock message is \"Received 50 x Ibuprofen. 58 in stock.\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
@@ -140,12 +140,12 @@ namespace PharmacyTests.Features
 #line 19
     await testRunner.WhenAsync("I open the alerts tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-                global::Reqnroll.Table table20 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table25 = new global::Reqnroll.Table(new string[] {
                             "Insulin Glargine"});
-                table20.AddRow(new string[] {
+                table25.AddRow(new string[] {
                             "Azithromycin"});
 #line 20
-    await testRunner.ThenAsync("the low stock list is:", ((string)(null)), table20, "Then ");
+    await testRunner.ThenAsync("the low stock list is:", ((string)(null)), table25, "Then ");
 #line hidden
 #line 23
     await testRunner.AndAsync("the alert badge shows 4", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
@@ -174,17 +174,17 @@ namespace PharmacyTests.Features
 #line 7
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table21 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table26 = new global::Reqnroll.Table(new string[] {
                             "drug",
                             "Cetirizine"});
-                table21.AddRow(new string[] {
+                table26.AddRow(new string[] {
                             "quantity",
                             "10"});
-                table21.AddRow(new string[] {
+                table26.AddRow(new string[] {
                             "expiry",
                             "2028-01-31"});
 #line 26
-    await testRunner.WhenAsync("I receive stock:", ((string)(null)), table21, "When ");
+    await testRunner.WhenAsync("I receive stock:", ((string)(null)), table26, "When ");
 #line hidden
 #line 30
     await testRunner.ThenAsync(("the restock message is \"Received 10 x Cetirizine. 130 in stock. Expiry updated to" +
@@ -193,10 +193,10 @@ namespace PharmacyTests.Features
 #line 31
     await testRunner.WhenAsync("I open the alerts tab", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-                global::Reqnroll.Table table22 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table27 = new global::Reqnroll.Table(new string[] {
                             "Insulin Glargine"});
 #line 32
-    await testRunner.ThenAsync("the expiring list is:", ((string)(null)), table22, "Then ");
+    await testRunner.ThenAsync("the expiring list is:", ((string)(null)), table27, "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -222,14 +222,14 @@ namespace PharmacyTests.Features
 #line 7
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table23 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table28 = new global::Reqnroll.Table(new string[] {
                             "drug",
                             "Paracetamol"});
-                table23.AddRow(new string[] {
+                table28.AddRow(new string[] {
                             "quantity",
                             "0"});
 #line 36
-    await testRunner.WhenAsync("I receive stock:", ((string)(null)), table23, "When ");
+    await testRunner.WhenAsync("I receive stock:", ((string)(null)), table28, "When ");
 #line hidden
 #line 39
     await testRunner.ThenAsync("the restock message is \"Quantity received must be at least 1.\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
@@ -261,17 +261,17 @@ namespace PharmacyTests.Features
 #line 7
   await this.FeatureBackgroundAsync();
 #line hidden
-                global::Reqnroll.Table table24 = new global::Reqnroll.Table(new string[] {
+                global::Reqnroll.Table table29 = new global::Reqnroll.Table(new string[] {
                             "Ibuprofen",
                             "82"});
-                table24.AddRow(new string[] {
+                table29.AddRow(new string[] {
                             "Insulin Glargine",
                             "25"});
-                table24.AddRow(new string[] {
+                table29.AddRow(new string[] {
                             "Azithromycin",
                             "60"});
 #line 43
-    await testRunner.ThenAsync("the reorder suggestions are:", ((string)(null)), table24, "Then ");
+    await testRunner.ThenAsync("the reorder suggestions are:", ((string)(null)), table29, "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
