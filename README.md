@@ -20,7 +20,7 @@ injection. Failed scenarios keep a Playwright trace, a screenshot and a triage n
 
 Matching frameworks for the drug-management domain: `drug-management-selenium-java` and `drug-management-restassured-java`.
 
-## Features and scenarios (29)
+## Features and scenarios (38)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -53,6 +53,15 @@ Matching frameworks for the drug-management domain: `drug-management-selenium-ja
 | dashboard | A fresh log says nothing has been dispensed |
 | dashboard | Resetting the demo data restores the seeded stock |
 | dashboard | A past expiry and a negative price are both rejected |
+| returns (`@returns`) | A new log entry is marked Dispensed and can be returned |
+| returns | Returning a dispense puts the units back in stock |
+| returns | A returned entry is marked Returned and cannot be returned again |
+| returns | Returning restores the inventory totals |
+| returns | Returning a drug takes it back off the low stock list |
+| returns | Only the chosen entry is returned |
+| returns | Searching the log by patient shows only that patient's entries |
+| returns | Searching the log by drug name finds who received it |
+| returns | A log search with no match says so and keeps the totals |
 
 NUnit runs scenarios alphabetically and the heal cache lives for the run, so the `@ai` assertions are
 written to be order-independent (cache contents rather than counts where a selector is shared).
